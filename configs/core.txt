@@ -1,0 +1,186 @@
+CORE#show running-config
+Building configuration...
+
+Current configuration : 3042 bytes
+!
+version 12.2(37)SE1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname CORE
+!
+!
+no profinet
+enable secret 5 $1$mERr$0Qwhsvpasido5J64pDHqR0
+!
+!
+ip dhcp excluded-address 192.168.20.1
+ip dhcp excluded-address 192.168.20.129
+ip dhcp excluded-address 192.168.20.193
+ip dhcp excluded-address 192.168.20.225
+!
+ip dhcp pool SOFTWARE
+ network 192.168.20.0 255.255.255.128
+ default-router 192.168.20.1
+ip dhcp pool SUPPORT
+ network 192.168.20.128 255.255.255.192
+ default-router 192.168.20.129
+ip dhcp pool MARKETING
+ network 192.168.20.192 255.255.255.224
+ default-router 192.168.20.193
+ip dhcp pool HR-ACCOUNTS
+ network 192.168.20.224 255.255.255.240
+ default-router 192.168.20.225
+!
+!
+ip routing
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,50,60 priority 24576
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/1
+ description Servers
+ switchport access vlan 50
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ description Management
+ switchport access vlan 60
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/3
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+!
+interface FastEthernet0/10
+!
+interface FastEthernet0/11
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+!
+interface GigabitEthernet0/1
+ description Trunk to ASW1
+ switchport trunk allowed vlan 10,20,30,40,60
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description Trunk to ASW2
+ switchport trunk allowed vlan 10,20,30,40,60
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ description Software gateway
+ mac-address 000d.bd03.bd01
+ ip address 192.168.20.1 255.255.255.128
+!
+interface Vlan20
+ description Support gateway
+ mac-address 000d.bd03.bd02
+ ip address 192.168.20.129 255.255.255.192
+!
+interface Vlan30
+ description Marketing gateway
+ mac-address 000d.bd03.bd03
+ ip address 192.168.20.193 255.255.255.224
+!
+interface Vlan40
+ description HR-Accounts gateway
+ mac-address 000d.bd03.bd04
+ ip address 192.168.20.225 255.255.255.240
+!
+interface Vlan50
+ description Servers gateway
+ mac-address 000d.bd03.bd05
+ ip address 192.168.20.241 255.255.255.240
+!
+interface Vlan60
+ description Management gateway
+ mac-address 000d.bd03.bd06
+ ip address 192.168.21.1 255.255.255.240
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+!
+end
